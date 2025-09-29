@@ -1,0 +1,13 @@
+reportCode: DEMO-ACCOUNTS
+version: 1.1
+template:
+  path: "classpath:templates/DEMO_ACCOUNTS_template.xlsx"
+datasets:
+  - name: details
+    source:
+      kind: jdbc
+      query: |
+        SELECT id, name, balance FROM accounts ORDER BY id
+output:
+  filenamePattern: "DEMO_${asOfDate}_${runId}.xlsx"
+  storage: "."
